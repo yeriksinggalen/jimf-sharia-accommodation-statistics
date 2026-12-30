@@ -43,10 +43,11 @@ function markerColor(p,theme){
 function themeText(p,theme){return theme==="quality"?(p.strict?"Strict cohort":"Broad only · quality note"):theme==="change"?"Change 2022–24: "+p.change_pp_2022_2024.toFixed(2)+" pp":theme+" share: "+p["pct_"+theme].toFixed(2)+"%"}
 function styleMarkers(){const theme=document.querySelector("#geoTheme").value;for(const {marker,p} of markers.values()){marker.setStyle({fillColor:markerColor(p,theme)});marker.setTooltipContent(p.province+" · "+themeText(p,theme))}}
 function summary(p,q){return p.province+": 2022 "+p.pct_2022.toFixed(2)+"%; 2023 "+p.pct_2023.toFixed(2)+"%; 2024 "+p.pct_2024.toFixed(2)+"%; change "+p.change_pp_2022_2024.toFixed(2)+" pp. "+(p.strict?"Unflagged throughout all three years.":"Eligible with quality note.")+" Representative point: "+q.lat.toFixed(6)+"°, "+q.lon.toFixed(6)+"° (WGS84). Not a hotel location."}
+function popupWidth(){return Math.max(150,Math.min(300,map.getSize().x-110))}
 function popup(p,q){const el=document.createElement("div");const title=document.createElement("strong");title.textContent=p.province;el.append(title);
  for(const t of ["2022: "+p.pct_2022.toFixed(2)+"% · 2023: "+p.pct_2023.toFixed(2)+"%","2024: "+p.pct_2024.toFixed(2)+"% · Change: "+p.change_pp_2022_2024.toFixed(2)+" pp","WGS84: "+q.lat.toFixed(6)+"°, "+q.lon.toFixed(6)+"°",p.strict?"Unflagged throughout all three years.":"Eligible with quality note.","Representative province marker — not a hotel location.","Source: BPS 2023–2025 editions; BIG display polygon, QGIS point-on-surface."]){const d=document.createElement("div");d.textContent=t;el.append(d)}return el}
 for(const q of provincePoints){const p=rows.get(q.province);if(!p)continue;
- const marker=L.circleMarker([q.lat,q.lon],pointStyle).bindTooltip(p.province,{direction:"top",offset:[0,-5]}).bindPopup(popup(p,q),{maxWidth:300});
+ const marker=L.circleMarker([q.lat,q.lon],pointStyle).bindTooltip(p.province,{direction:"top",offset:[0,-5]}).bindPopup(popup(p,q),{maxWidth:popupWidth(),minWidth:140,autoPan:true,autoPanPaddingTopLeft:L.point(50,14),autoPanPaddingBottomRight:L.point(14,34),keepInView:true});
  marker.on("click",()=>{sl.value=p.province;document.querySelector("#geoStats").textContent=summary(p,q);status.textContent="Verified representative point · "+p.province+" · not an accommodation location."});
  markers.set(p.province,{marker,p,q});
 }
@@ -55,5 +56,6 @@ filterMarkers();styleMarkers();scope.addEventListener("change",()=>{map.closePop
 for(const p of [...provinces].sort((a,b)=>a.province.localeCompare(b.province))){const o=document.createElement("option");o.value=p.province;o.textContent=p.province;sl.append(o)}
 sl.addEventListener("change",()=>{const item=markers.get(sl.value);if(!item){document.querySelector("#geoStats").textContent="Select a marker or province to compare 2022, 2023 and 2024 shares.";return;}
  const {marker,p,q}=item;if(!groups.hasLayer(marker)){scope.value="all";filterMarkers()}document.querySelector("#geoStats").textContent=summary(p,q);map.closePopup();map.setView([q.lat,q.lon],Math.max(map.getZoom(),6),{animate:false});marker.openPopup();status.textContent="Verified representative point · "+p.province+" · not an accommodation location.";});
+map.on("resize",()=>{for(const {marker} of markers.values()){const pop=marker.getPopup();pop.options.maxWidth=popupWidth();if(map._popup===pop)pop.update()}});
 window.geoMapQA={map,overlay,natural,bounds,markers,groups,get online(){return online}};
 })();
