@@ -1,0 +1,83 @@
+{
+  "crs": "EPSG:3857",
+  "bounds": [
+    [
+      -13.001820898004121,
+      93.0
+    ],
+    [
+      8.00185061070484,
+      143.0
+    ]
+  ],
+  "layers": {
+    "2022": {
+      "layer": "2022 certification share",
+      "width": 2800,
+      "height": 1184,
+      "extent": [
+        10352712.643774442,
+        -1459940.305962818,
+        15918687.183438122,
+        893671.7850949663
+      ]
+    },
+    "2023": {
+      "layer": "2023 certification share",
+      "width": 2800,
+      "height": 1184,
+      "extent": [
+        10352712.643774442,
+        -1459940.305962818,
+        15918687.183438122,
+        893671.7850949663
+      ]
+    },
+    "2024": {
+      "layer": "2024 certification share",
+      "width": 2800,
+      "height": 1184,
+      "extent": [
+        10352712.643774442,
+        -1459940.305962818,
+        15918687.183438122,
+        893671.7850949663
+      ]
+    },
+    "change": {
+      "layer": "2022\u20132024 change (pp)",
+      "width": 2800,
+      "height": 1184,
+      "extent": [
+        10352712.643774442,
+        -1459940.305962818,
+        15918687.183438122,
+        893671.7850949663
+      ]
+    },
+    "quality": {
+      "layer": "BPS quality sensitivity cohort",
+      "width": 2800,
+      "height": 1184,
+      "extent": [
+        10352712.643774442,
+        -1459940.305962818,
+        15918687.183438122,
+        893671.7850949663
+      ]
+    },
+    "base": {
+      "layer": "Natural Earth 1:50m context",
+      "width": 2800,
+      "height": 1184,
+      "extent": [
+        10352712.643774442,
+        -1459940.305962818,
+        15918687.183438122,
+        893671.7850949663
+      ]
+    }
+  },
+  "qgis": "4.4.0-Auckland",
+  "notes": "Derived rendered raster images only, no vector geometry. Bounds computed from actual rendered extent."
+}
